@@ -1,0 +1,404 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--rose:#e8476a;--gold:#f0a500;--cream:#fff8f0;--deep:#1a0a14;
+--petal:#fce4ec;--blush:#f48fb1;--mint:#e0f2f1;--teal:#00897b;
+}
+body{
+background:var(--deep);
+font-family:'DM Sans',sans-serif;
+color:#fff;
+min-height:100vh;
+overflow-x:hidden;
+}
+.bg-mesh{
+position:fixed;inset:0;z-index:0;
+background:
+  radial-gradient(ellipse 80% 50% at 20% 10%, #3d0030 0%, transparent 60%),
+  radial-gradient(ellipse 60% 80% at 80% 90%, #1a0040 0%, transparent 60%),
+  radial-gradient(ellipse 50% 50% at 50% 50%, #0d1a2e 0%, transparent 70%),
+  #0d0811;
+}
+.star{position:fixed;border-radius:50%;pointer-events:none;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.9;transform:scale(1.4)}}
+.confetti-piece{position:fixed;width:8px;height:8px;top:-10px;animation:fall var(--d,6s) linear infinite var(--delay,0s);border-radius:var(--br,2px)}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.page{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.hero{text-align:center;padding:3rem 0 2rem}
+.label{
+font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+color:var(--gold);opacity:.8;margin-bottom:1rem;display:block
+}
+.hero-name{
+font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,6.5rem);
+font-weight:700;line-height:1;
+background:linear-gradient(135deg,#f9d29d 0%,#f0a500 40%,#e8476a 70%,#c2185b 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+filter:drop-shadow(0 0 40px rgba(240,165,0,.3));
+}
+.hero-subtitle{
+font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;
+color:rgba(255,255,255,.5);margin-top:.5rem
+}
+.divider{
+display:flex;align-items:center;gap:1rem;margin:2.5rem 0;opacity:.3
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider-icon{color:var(--gold);font-size:18px;flex-shrink:0}
+.cake-stage{
+display:flex;justify-content:center;align-items:flex-end;gap:0;
+margin:1.5rem auto;width:fit-content;position:relative
+}
+.candle-wrap{display:flex;flex-direction:column;align-items:center;cursor:pointer;margin:0 6px}
+.candle-body{width:14px;height:50px;border-radius:3px;position:relative}
+.candle-body.c1{background:linear-gradient(180deg,#f48fb1,#e91e63)}
+.candle-body.c2{background:linear-gradient(180deg,#80cbc4,#00897b)}
+.candle-body.c3{background:linear-gradient(180deg,#ffe082,#f0a500)}
+.candle-body.c4{background:linear-gradient(180deg,#ce93d8,#9c27b0)}
+.candle-body.c5{background:linear-gradient(180deg,#ef9a9a,#e53935)}
+.flame{width:14px;height:22px;position:relative;margin-bottom:-2px;transition:.3s}
+.flame svg{width:100%;height:100%}
+.flame.out{opacity:0;transform:scaleY(0)}
+.cake-base{
+width:220px;height:90px;border-radius:0 0 30px 30px;
+background:linear-gradient(180deg,#f8bbd0,#f48fb1);
+position:relative;overflow:hidden;
+border:3px solid rgba(255,255,255,.2);
+display:flex;align-items:center;justify-content:center;
+}
+.cake-top{
+width:200px;height:60px;border-radius:0 0 20px 20px;margin-bottom:-3px;
+background:linear-gradient(180deg,#fff,#f8bbd0);
+border:3px solid rgba(255,255,255,.2);
+display:flex;align-items:center;justify-content:center;
+}
+.cake-text{font-family:'Playfair Display',serif;font-size:12px;color:#c2185b;font-weight:700;letter-spacing:1px}
+.drip{position:absolute;top:0;width:16px;height:30px;border-radius:0 0 8px 8px;background:rgba(255,255,255,.6)}
+.cake-col{display:flex;flex-direction:column;align-items:center}
+.candles-row{display:flex;align-items:flex-end;gap:0;margin-bottom:-1px}
+.blow-hint{font-size:11px;color:rgba(255,255,255,.4);margin-top:.5rem;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin:2rem 0}
+.card{
+background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+border-radius:20px;padding:1.5rem;transition:.3s;cursor:default;position:relative;overflow:hidden
+}
+.card::before{
+content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:.4s;
+background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(240,165,0,.15),transparent 60%)
+}
+.card:hover{border-color:rgba(240,165,0,.35);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card-icon{
+width:46px;height:46px;border-radius:14px;
+display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:22px
+}
+.card-icon.rose{background:rgba(232,71,106,.2)}
+.card-icon.gold{background:rgba(240,165,0,.2)}
+.card-icon.teal{background:rgba(0,137,123,.2)}
+.card-icon.purple{background:rgba(156,39,176,.2)}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.4rem;color:#fff}
+.card-body{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.65}
+.message-card{
+background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+border-radius:24px;padding:2.5rem;margin:2rem 0;text-align:center;position:relative;overflow:hidden
+}
+.message-card::before{
+content:'❝';position:absolute;top:1rem;left:1.5rem;
+font-family:'Playfair Display',serif;font-size:5rem;line-height:1;
+color:rgba(240,165,0,.12);pointer-events:none
+}
+.message-text{
+font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;
+line-height:1.8;color:rgba(255,255,255,.85);position:relative;z-index:1
+}
+.message-text .highlight{color:var(--gold);font-style:normal;font-weight:700}
+.funfacts{margin:2rem 0}
+.funfact-item{
+display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;
+border-bottom:1px solid rgba(255,255,255,.07)
+}
+.funfact-num{
+font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;
+color:var(--gold);opacity:.5;line-height:1;min-width:2rem
+}
+.funfact-text{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.6;padding-top:.3rem}
+.funfact-text strong{color:rgba(255,255,255,.9)}
+.wishes-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0;justify-content:center}
+.wish-pill{
+padding:.5rem 1.1rem;border-radius:100px;font-size:.8rem;
+border:1px solid;font-family:'DM Sans',sans-serif;letter-spacing:.03em;
+transition:.3s;cursor:default
+}
+.wish-pill:hover{transform:scale(1.06)}
+.w1{border-color:rgba(232,71,106,.5);color:#f48fb1;background:rgba(232,71,106,.08)}
+.w2{border-color:rgba(240,165,0,.5);color:#ffe082;background:rgba(240,165,0,.08)}
+.w3{border-color:rgba(0,137,123,.5);color:#80cbc4;background:rgba(0,137,123,.08)}
+.w4{border-color:rgba(156,39,176,.5);color:#ce93d8;background:rgba(156,39,176,.08)}
+.w5{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7);background:rgba(255,255,255,.05)}
+.footer-area{text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07)}
+.footer-text{font-size:.8rem;color:rgba(255,255,255,.25);font-style:italic}
+.age-reveal{
+display:inline-block;padding:.4rem 1.2rem;border-radius:100px;
+background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.3);
+color:var(--gold);font-size:.875rem;font-family:'DM Sans',sans-serif;
+margin:.75rem 0;cursor:pointer;transition:.3s;letter-spacing:.04em
+}
+.age-reveal:hover{background:rgba(240,165,0,.25)}
+.secret-box{
+max-height:0;overflow:hidden;transition:max-height .6s ease, opacity .4s;opacity:0
+}
+.secret-box.open{max-height:200px;opacity:1}
+.secret-content{
+background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);
+border-radius:16px;padding:1.25rem;margin-top:1rem;
+font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;
+color:rgba(255,255,255,.8);line-height:1.7;text-align:left
+}
+.blow-btn{
+display:inline-flex;align-items:center;gap:.5rem;
+padding:.6rem 1.6rem;border-radius:100px;
+background:linear-gradient(135deg,var(--rose),#9c27b0);
+border:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:.875rem;
+cursor:pointer;transition:.3s;margin-top:.75rem;letter-spacing:.03em
+}
+.blow-btn:hover{transform:scale(1.05);filter:brightness(1.1)}
+.blow-btn:active{transform:scale(.97)}
+.all-blown{font-size:.85rem;color:rgba(255,255,255,.4);margin-top:.5rem;display:none;font-style:italic}
+.section-label{
+font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+color:rgba(255,255,255,.3);margin-bottom:1.25rem;display:block
+}
+.hero-badge{
+display:inline-flex;align-items:center;gap:.4rem;
+padding:.35rem 1rem;border-radius:100px;
+background:rgba(232,71,106,.15);border:1px solid rgba(232,71,106,.3);
+color:#f48fb1;font-size:.75rem;margin-bottom:1.25rem;letter-spacing:.05em
+}
+</style>
+
+<div class="bg-mesh" id="bg"></div>
+<div id="stars"></div>
+<div id="confetti-container"></div>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      A Very Special Day
+    </div>
+    <div class="hero-name">Hina Mubashar</div>
+    <div class="hero-subtitle">is absolutely, officially, wonderfully older</div>
+
+    <div class="divider"><span class="divider-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#f0a500"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+    </span></div>
+
+    <div class="cake-col">
+      <div class="candles-row" id="candles-row">
+        <div class="candle-wrap" onclick="blowThis(0)">
+          <div class="flame" id="f0"><svg viewBox="0 0 14 22"><ellipse cx="7" cy="18" rx="5" ry="4" fill="#f48fb1" opacity=".4"/><ellipse cx="7" cy="11" rx="4" ry="8" fill="#f0a500"/><ellipse cx="7" cy="8" rx="2.5" ry="5" fill="#fff7e6"/></svg></div>
+          <div class="candle-body c1"></div>
+        </div>
+        <div class="candle-wrap" onclick="blowThis(1)">
+          <div class="flame" id="f1"><svg viewBox="0 0 14 22"><ellipse cx="7" cy="18" rx="5" ry="4" fill="#80cbc4" opacity=".4"/><ellipse cx="7" cy="11" rx="4" ry="8" fill="#f0a500"/><ellipse cx="7" cy="8" rx="2.5" ry="5" fill="#fff7e6"/></svg></div>
+          <div class="candle-body c2"></div>
+        </div>
+        <div class="cake-top">
+          <div class="cake-text">Happy Birthday</div>
+          <div class="drip" style="left:20px"></div>
+          <div class="drip" style="left:80px"></div>
+          <div class="drip" style="right:20px"></div>
+        </div>
+        <div class="candle-wrap" onclick="blowThis(2)">
+          <div class="flame" id="f2"><svg viewBox="0 0 14 22"><ellipse cx="7" cy="18" rx="5" ry="4" fill="#ffe082" opacity=".4"/><ellipse cx="7" cy="11" rx="4" ry="8" fill="#f0a500"/><ellipse cx="7" cy="8" rx="2.5" ry="5" fill="#fff7e6"/></svg></div>
+          <div class="candle-body c3"></div>
+        </div>
+        <div class="candle-wrap" onclick="blowThis(3)">
+          <div class="flame" id="f3"><svg viewBox="0 0 14 22"><ellipse cx="7" cy="18" rx="5" ry="4" fill="#ce93d8" opacity=".4"/><ellipse cx="7" cy="11" rx="4" ry="8" fill="#f0a500"/><ellipse cx="7" cy="8" rx="2.5" ry="5" fill="#fff7e6"/></svg></div>
+          <div class="candle-body c4"></div>
+        </div>
+      </div>
+      <div class="cake-base">
+        <div class="drip" style="left:15px;height:20px"></div>
+        <div class="drip" style="left:55px"></div>
+        <div class="drip" style="left:100px;height:25px"></div>
+        <div class="drip" style="right:40px"></div>
+        <div class="drip" style="right:10px;height:20px"></div>
+      </div>
+    </div>
+    <div class="blow-hint">Click a candle to blow it out</div>
+    <div id="all-blown" class="all-blown">All candles blown! Your wish has been sent to the universe ✨</div>
+    <br>
+    <button class="blow-btn" onclick="blowAll()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8l-4-4-4 4M3 12h14M17 16l-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Blow all candles at once
+    </button>
+  </div>
+
+  <div class="message-card">
+    <div class="message-text" id="typed-message"></div>
+  </div>
+
+  <div>
+    <span class="section-label">Birthday Honours</span>
+    <div class="cards-grid">
+      <div class="card" onmousemove="cardGlow(event,this)">
+        <div class="card-icon rose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#e8476a"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+        </div>
+        <div class="card-title">Certified Bestie</div>
+        <div class="card-body">Old school friends are a rare species — like vintage wine, the good ones only get better. You are, scientifically, one of the best.</div>
+      </div>
+      <div class="card" onmousemove="cardGlow(event,this)">
+        <div class="card-icon gold">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#f0a500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="card-title">Joy Distributor</div>
+        <div class="card-body">Wherever you go, happiness follows. This is not flattery — it's a documented phenomenon. Scientists are baffled.</div>
+      </div>
+      <div class="card" onmousemove="cardGlow(event,this)">
+        <div class="card-icon teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#00897b"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="#00897b" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-title">Memory Keeper</div>
+        <div class="card-body">School corridors, shared secrets, ridiculous inside jokes — you carry the archives of a friendship worth more than gold.</div>
+      </div>
+      <div class="card" onmousemove="cardGlow(event,this)">
+        <div class="card-icon purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#9c27b0"><path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.557 1.522 4.82 3.889 6.205L6 21l3.538-2.008A10.448 10.448 0 0 0 12 19.23c4.97 0 9-3.184 9-7.115C21 8.185 16.97 3 12 3z"/></svg>
+        </div>
+        <div class="card-title">Professional Smiler</div>
+        <div class="card-body">Your smile is legally classified as dangerous — it makes people around you involuntarily happy. No known cure exists.</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="section-label">Fun (and Slightly Funny) Wishes</span>
+    <div class="wishes-row">
+      <span class="wish-pill w1">More laughter than last year</span>
+      <span class="wish-pill w2">Zero Monday mornings</span>
+      <span class="wish-pill w3">Health that never quits</span>
+      <span class="wish-pill w4">Dreams the size of skyscrapers</span>
+      <span class="wish-pill w5">No unsolicited advice from relatives</span>
+      <span class="wish-pill w1">Adventures on every weekend</span>
+      <span class="wish-pill w2">Cake calories that don't count today</span>
+      <span class="wish-pill w3">Success in everything you attempt</span>
+      <span class="wish-pill w4">A year so good it's unfair</span>
+    </div>
+  </div>
+
+  <div class="funfacts">
+    <span class="section-label">Roast-Free Reflections</span>
+    <div class="funfact-item">
+      <div class="funfact-num">01</div>
+      <div class="funfact-text"><strong>Age is just metadata.</strong> Philosophers have debated this for centuries. The consensus is: if you still laugh too loud at your own jokes, you're young.</div>
+    </div>
+    <div class="funfact-item">
+      <div class="funfact-num">02</div>
+      <div class="funfact-text"><strong>Old school friendships are the original social network.</strong> No algorithm, no ads — just two people who decided they liked each other and kept going.</div>
+    </div>
+    <div class="funfact-item">
+      <div class="funfact-num">03</div>
+      <div class="funfact-text"><strong>Today the universe is legally required to be kind to you.</strong> Any inconvenience occurring on your birthday is a technical error. File a complaint with the cosmos.</div>
+    </div>
+    <div class="funfact-item">
+      <div class="funfact-num">04</div>
+      <div class="funfact-text"><strong>Wishing you the year you deserve.</strong> And since you deserve only spectacular things, brace yourself accordingly.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:2rem 0">
+    <button class="age-reveal" onclick="toggleSecret()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Unlock the secret message
+    </button>
+    <div class="secret-box" id="secret-box">
+      <div class="secret-content">
+        "Hina Mubashar — you are one of those rare people who makes the world feel lighter just by being in it. Thank you for every memory, every laugh, and every honest conversation. May this birthday be the prologue to your most extraordinary chapter yet. The best of your story is still ahead — and knowing you, it's going to be absolutely brilliant."
+        <div style="margin-top:.75rem;color:var(--gold);font-family:'DM Sans',sans-serif;font-style:normal;font-size:.8rem;opacity:.7">— With love &amp; admiration, always 🌸</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-area">
+    <div style="margin-bottom:.75rem">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#e8476a" opacity=".6" style="animation:pulse 2s ease-in-out infinite"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+    </div>
+    <div class="footer-text">Made with genuine affection and only a little bit of procrastination.<br>Happy Birthday, Hina Mubashar.</div>
+  </div>
+</div>
+
+<style>
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+</style>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ── Stars ── */
+const starC = $('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*2.5+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;background:rgba(255,255,255,${Math.random()*.7+.3});--d:${Math.random()*4+2}s;--delay:${Math.random()*5}s`;
+  starC.appendChild(s);
+}
+
+/* ── Confetti ── */
+const cc=$('confetti-container');
+const cols=['#e8476a','#f0a500','#00897b','#9c27b0','#f48fb1','#80cbc4','#ffe082'];
+for(let i=0;i<40;i++){
+  const c=document.createElement('div');
+  c.className='confetti-piece';
+  c.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%cols.length]};--d:${Math.random()*6+4}s;--delay:${Math.random()*8}s;--br:${Math.random()>0.5?'50%':'2px'};transform:rotate(${Math.random()*360}deg)`;
+  cc.appendChild(c);
+}
+
+/* ── Candles ── */
+let blown=new Set();
+function blowThis(i){
+  blown.add(i);
+  const f=$('f'+i);
+  if(f){f.classList.add('out');}
+  if(blown.size===4){$('all-blown').style.display='block';}
+}
+function blowAll(){
+  for(let i=0;i<4;i++) blowThis(i);
+}
+
+/* ── Typing effect ── */
+const msg="Dear Hina Mubashar — my wonderful old school friend and, frankly, one of the funniest people I have the privilege of knowing. Thank you for every memory we built together: the chaos, the laughter, the conversations that went on for hours and still didn't cover everything. You deserve a year as beautiful, warm, and full of light as you are. And maybe a little extra cake, too.";
+let idx=0;
+const el=$('typed-message');
+function type(){
+  if(idx<msg.length){
+    el.textContent+=msg.charAt(idx++);
+    setTimeout(type,28);
+  } else {
+    const span=document.createElement('span');
+    span.className='highlight';
+    span.textContent=' — Happy Birthday!';
+    el.appendChild(span);
+  }
+}
+setTimeout(type,800);
+
+/* ── Secret box ── */
+function toggleSecret(){
+  const b=$('secret-box');
+  b.classList.toggle('open');
+}
+
+/* ── Card glow ── */
+function cardGlow(e,card){
+  const r=card.getBoundingClientRect();
+  const x=((e.clientX-r.left)/r.width*100).toFixed(1);
+  const y=((e.clientY-r.top)/r.height*100).toFixed(1);
+  card.style.setProperty('--mx',x+'%');
+  card.style.setProperty('--my',y+'%');
+}
+</script>
